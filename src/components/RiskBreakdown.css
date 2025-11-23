@@ -28,7 +28,7 @@
 
 .breakdown-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1.5rem;
 }
 
@@ -94,15 +94,19 @@
   color: #999;
   font-weight: 500;
   margin-left: 150px;
-  height: 20px;
+  margin-right: 0;
+  height: 25px;
+  display: flex;
+  align-items: flex-start;
 }
 
 .axis-label {
   position: absolute;
   text-align: center;
-  width: 40px;
+  width: 50px;
   transform: translateX(-50%);
   white-space: nowrap;
+  top: 0;
 }
 
 .axis-label::before {

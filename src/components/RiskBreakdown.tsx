@@ -54,14 +54,16 @@ export function RiskBreakdown() {
         </div>
         <div className="chart-axis">
           {[0, 5, 10, 15, 20].map(value => {
-            // Calculate position: category label is 150px, then bars start
-            // Bars span 100% of remaining width, so position is (value/20)*100%
+            // Calculate position: bars span from 150px (category label width + gap)
+            // Each bar is 100% width, so we need to position labels based on percentage
             const percentage = (value / maxTotal) * 100;
+            // Add offset to shift labels to the right
+            const offsetPercentage = percentage + 2;
             return (
               <div 
                 key={value} 
                 className="axis-label" 
-                style={{ left: `${percentage}%` }}
+                style={{ left: `${offsetPercentage}%` }}
               >
                 {value}
               </div>

@@ -320,14 +320,14 @@ export function RiskHeatmap() {
       <div className="heatmap-options">
         <div className="option-group">
           <span>➜ X-axis - Likelihood</span>
-          <select value={xAxis} onChange={(e) => setXAxis(e.target.value as any)}>
+          <select value={xAxis} onChange={(e) => setXAxis(e.target.value as any)} disabled={isLocked}>
             <option value="probability">Likelihood</option>
             <option value="impact">Impact</option>
           </select>
         </div>
         <div className="option-group">
           <span>↑ Y-axis - Impact</span>
-          <select value={yAxis} onChange={(e) => setYAxis(e.target.value as any)}>
+          <select value={yAxis} onChange={(e) => setYAxis(e.target.value as any)} disabled={isLocked}>
             <option value="impact">Impact</option>
             <option value="probability">Likelihood</option>
           </select>
@@ -338,12 +338,6 @@ export function RiskHeatmap() {
             <option>Inherent Risk Heat</option>
           </select>
         </div>
-        <div className="option-group">
-          <span>⊗3 Size - Inherent Risk Score</span>
-          <select disabled>
-            <option>Inherent Risk Score</option>
-          </select>
-        </div>
         <div className="zoom-controls">
           <span>Zoom: <button onClick={handleZoomIn}>In</button> <button onClick={handleZoomOut}>Out</button></span>
         </div>
@@ -351,9 +345,8 @@ export function RiskHeatmap() {
 
       <div className="heatmap-content">
         <div className="heatmap-chart">
-          <div className="y-axis-label-left">Likelihood</div>
+          <div className="y-axis-label-left">{yAxis === 'impact' ? 'Impact' : 'Likelihood'}</div>
           <div className="chart-area-wrapper">
-            <div className="y-axis-label">Impact</div>
             <div className="chart-area">
               <svg 
                 ref={svgRef}
@@ -536,7 +529,7 @@ export function RiskHeatmap() {
                 ))}
               </div>
             </div>
-            <div className="x-axis-label">Likelihood</div>
+            <div className="x-axis-label">{xAxis === 'probability' ? 'Likelihood' : 'Impact'}</div>
           </div>
         </div>
 
