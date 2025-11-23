@@ -15,8 +15,15 @@
 .breakdown-chart {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 0;
   margin: 2rem 0;
+}
+
+.chart-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .breakdown-row {
@@ -27,9 +34,13 @@
 
 .category-label {
   min-width: 150px;
+  max-width: 150px;
   font-weight: 500;
   color: #999;
   font-size: 0.95rem;
+  word-wrap: break-word;
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .bar-container {
@@ -74,6 +85,35 @@
 
 .segment-label {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.chart-axis {
+  position: relative;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  color: #999;
+  font-weight: 500;
+  margin-left: 150px;
+  height: 20px;
+}
+
+.axis-label {
+  position: absolute;
+  text-align: center;
+  width: 40px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.axis-label::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 8px;
+  background-color: #ddd;
 }
 
 .breakdown-legend {

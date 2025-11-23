@@ -4,50 +4,70 @@ import './RiskBreakdown.css';
 export function RiskBreakdown() {
   const riskLevels = getRiskLevelCounts();
   const categories = Object.keys(riskLevels).sort();
+  
+  // Calculate max total to scale the bars (0-20 scale)
+  const maxTotal = 20;
 
   return (
     <div className="risk-breakdown-container">
       <h2>Risk breakdown</h2>
       <div className="breakdown-chart">
-        {categories.map(category => {
-          const counts = riskLevels[category];
-          const total = counts.low + counts.medium + counts.high;
-          
-          return (
-            <div key={category} className="breakdown-row">
-              <div className="category-label">{category}</div>
-              <div className="bar-container">
-                {counts.low > 0 && (
-                  <div
-                    className="bar-segment low"
-                    style={{ width: `${(counts.low / total) * 100}%` }}
-                    title={`Low: ${counts.low}`}
-                  >
-                    <span className="segment-label">{counts.low}</span>
-                  </div>
-                )}
-                {counts.medium > 0 && (
-                  <div
-                    className="bar-segment medium"
-                    style={{ width: `${(counts.medium / total) * 100}%` }}
-                    title={`Medium: ${counts.medium}`}
-                  >
-                    <span className="segment-label">{counts.medium}</span>
-                  </div>
-                )}
-                {counts.high > 0 && (
-                  <div
-                    className="bar-segment high"
-                    style={{ width: `${(counts.high / total) * 100}%` }}
-                    title={`High: ${counts.high}`}
-                  >
-                    <span className="segment-label">{counts.high}</span>
-                  </div>
-                )}
+        <div className="chart-grid">
+          {categories.map(category => {
+            const counts = riskLevels[category];
+            
+            return (
+              <div key={category} className="breakdown-row">
+                <div className="category-label">{category}</div>
+                <div className="bar-container" style={{ maxWidth: `${(maxTotal / maxTotal) * 100}%` }}>
+                  {counts.low > 0 && (
+                    <div
+                      className="bar-segment low"
+                      style={{ width: `${(counts.low / maxTotal) * 100}%` }}
+                      title={`Low: ${counts.low}`}
+                    >
+                      <span className="segment-label">{counts.low}</span>
+                    </div>
+                  )}
+                  {counts.medium > 0 && (
+                    <div
+                      className="bar-segment medium"
+                      style={{ width: `${(counts.medium / maxTotal) * 100}%` }}
+                      title={`Medium: ${counts.medium}`}
+                    >
+                      <span className="segment-label">{counts.medium}</span>
+                    </div>
+                  )}
+                  {counts.high > 0 && (
+                    <div
+                      className="bar-segment high"
+                      style={{ width: `${(counts.high / maxTotal) * 100}%` }}
+                      title={`High: ${counts.high}`}
+                    >
+                      <span className="segment-label">{counts.high}</span>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+        <div className="chart-axis">
+          {[0, 5, 10, 15, 20].map(value => {
+            // Calculate position: category label is 150px, then bars start
+            // Bars span 100% of remaining width, so position is (value/20)*100%
+            const percentage = (value / maxTotal) * 100;
+            return (
+              <div 
+                key={value} 
+                className="axis-label" 
+                style={{ left: `${percentage}%` }}
+              >
+                {value}
+              </div>
+            );
+          })}
+        </div>
       </div>
       <div className="breakdown-legend">
         <div className="legend-item">

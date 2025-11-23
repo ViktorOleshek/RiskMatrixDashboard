@@ -60,10 +60,12 @@
   gap: 1.5rem;
   margin-bottom: 2rem;
   padding: 1rem;
-  background: #f9f9f9;
+  background: linear-gradient(to right, #f9f9f9, #f1f1f1);
   border-radius: 4px;
   flex-wrap: wrap;
   align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-left: 3px solid #7B68EE;
 }
 
 .option-group {
@@ -117,6 +119,27 @@
 .heatmap-chart {
   flex: 1;
   display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.y-axis-label-left {
+  font-weight: 600;
+  color: #666;
+  font-size: 0.9rem;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  min-width: 30px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-area-wrapper {
+  flex: 1;
+  display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
@@ -135,9 +158,12 @@
 
 .chart-svg {
   width: 100%;
-  height: 400px;
+  height: 500px;
   border: 1px solid #ddd;
   background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
 }
 
 .x-axis-labels {
@@ -157,12 +183,13 @@
 
 .risk-legend {
   width: 300px;
-  background: #f9f9f9;
+  background: linear-gradient(to bottom, #ffffff, #f9f9f9);
   border: 1px solid #e0e0e0;
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 1rem;
-  max-height: 400px;
+  max-height: 500px;
   overflow-y: auto;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 }
 
 .risk-legend h3 {
@@ -186,15 +213,20 @@
   gap: 0.5rem;
   font-size: 0.85rem;
   color: #666;
+  border-bottom: 1px solid #eee;
+  position: relative;
 }
 
 .legend-item:hover {
-  background: #e8e8e8;
+  background: #f0f0f0;
 }
 
 .legend-item.selected {
-  background: #e0e0e0;
+  background: #f0f8ff; /* Soft blue background */
   font-weight: 600;
+  border-left: 3px solid #4A90E2;
+  padding-left: 0.35rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
 .legend-number {
@@ -211,11 +243,24 @@
 }
 
 .risk-details {
-  background: #f5f5f5;
+  background: linear-gradient(to bottom, #ffffff, #f5f5f5);
   border: 1px solid #e0e0e0;
-  border-radius: 4px;
+  border-radius: 8px;
   padding: 1.5rem;
   margin-top: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.risk-details::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, #4A90E2, #7B68EE);
 }
 
 .details-header {
@@ -293,6 +338,203 @@
   background: #357ABD;
 }
 
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to right, #4A90E2, #5A6BDF);
+  color: white;
+  border-radius: 12px 12px 0 0;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: opacity 0.2s, transform 0.2s;
+  border-radius: 50%;
+}
+
+.modal-close-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.modal-risk-title {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-risk-tag {
+  padding: 0.5rem;
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+  min-width: 40px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.modal-risk-title h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+  line-height: 1.4;
+}
+
+.modal-info-section {
+  margin-bottom: 1.5rem;
+}
+
+.modal-info-section h4 {
+  font-size: 1rem;
+  margin: 0 0 0.8rem 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #eee;
+  color: #4A90E2;
+}
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.modal-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.modal-info-label {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.modal-info-value {
+  font-size: 1rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.modal-status {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  background: #E3F2FD;
+  border-radius: 4px;
+  color: #1976D2;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.modal-mitigation, .modal-comments {
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #444;
+  margin: 0;
+  border-left: 3px solid #ddd;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-action-btn {
+  padding: 0.6rem 1.5rem;
+  background: #4A90E2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.modal-action-btn:hover {
+  background: #357ABD;
+  transform: translateY(-1px);
+}
+
+.modal-action-btn:active {
+  transform: translateY(1px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 @media (max-width: 1200px) {
   .heatmap-content {
     flex-direction: column;
@@ -304,5 +546,14 @@
 
   .details-grid {
     grid-template-columns: 1fr;
+  }
+  
+  .modal-info-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .modal-content {
+    width: 95%;
+    max-height: 95vh;
   }
 }
