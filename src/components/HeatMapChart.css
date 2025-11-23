@@ -1,0 +1,132 @@
+.heatmap-container {
+  padding: 2rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.heatmap-container h2 {
+  margin-top: 0;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+.heatmap-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.y-axis-label {
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.heatmap-grid {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 300px;
+  margin-right: 0.5rem;
+  text-align: right;
+  font-weight: 600;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.y-axis-tick {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 30px;
+}
+
+.grid-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #333;
+  background: white;
+}
+
+.grid-row {
+  display: flex;
+  height: 60px;
+}
+
+.grid-cell {
+  flex: 1;
+  border: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  position: relative;
+  min-width: 60px;
+}
+
+.grid-cell:hover {
+  opacity: 0.8;
+}
+
+.cell-count {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #333;
+  text-shadow: 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+.x-axis {
+  display: flex;
+  justify-content: space-between;
+  width: 300px;
+  margin-left: 30px;
+  font-weight: 600;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.x-axis-tick {
+  flex: 1;
+  text-align: center;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.x-axis-label {
+  font-weight: 600;
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+.legend {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #f5f5f5;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #666;
+  text-align: left;
+  max-width: 400px;
+}
+
+.legend p {
+  margin: 0.25rem 0;
+}
